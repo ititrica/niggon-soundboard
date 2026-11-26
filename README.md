@@ -1,6 +1,6 @@
 # NIGGON
 
-点击中文按钮播放英文原声的静态语音板，采用涂鸦、破旧街区与 meme 拼贴风格。
+快使用正宗西海岸英语礼貌问候你的朋友吧
 
 **在线使用：[NIGGON 语音板](https://ititrica.github.io/niggon-soundboard/)**
 
