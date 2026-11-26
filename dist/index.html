@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#242321"><meta name="description" content="NIGGON 语音板。点击一句，播放原声。"><title>NIGGON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffe141' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23101010' d='M10 54 16 10h12l12 24 4-24h12l-6 44H38L25 29l-3 25z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"><link rel="preload" href="audio/voice-bank.js" as="script"><script src="clips.js" defer></script><script src="app.js" defer></script></head><body>
+<main class="shell"><header class="masthead"><h1 class="wordmark" aria-label="NIGGON"><span class="sr-only">NIGGON</span>
+<svg viewBox="-15 -15 1040 280" aria-hidden="true" class="tag"><defs><g id="tag-letters" fill-rule="evenodd">
+<path d="M5 208 28 20 80 12 121 117 132 10 180 5 158 205 108 211 66 108 55 205Z"/>
+<path d="M199 13 276 7 270 48 253 50 240 159 258 157 252 201 173 211 179 167 196 164 210 56 193 58Z"/>
+<path d="M447 17 328 13 296 42 278 177 304 207 421 200 445 175 454 100 368 103 361 140 403 138 399 164 331 169 344 59 401 56 399 81 446 77Z"/>
+<path d="M619 13 500 9 468 38 450 173 476 203 593 196 617 171 626 96 540 99 533 136 575 134 571 160 503 165 516 55 573 52 571 77 618 73Z"/>
+<path d="M679 12 780 10 809 41 790 175 757 203 651 202 625 170 645 45ZM692 60 678 154 741 153 754 57Z"/>
+<path d="M799 206 822 18 874 10 915 115 926 8 974 3 952 203 902 209 860 106 849 203Z"/>
+</g><mask id="wear"><path fill="white" d="M-50-30h1100v350H-50z"/><g fill="black"><path d="m15 89 220-26-3 6L10 99ZM289 161l147-28-2 6-150 32ZM464 35l128 5-1 5-130 3ZM671 183l94-19-2 5-95 24ZM817 78l142-28-1 5-144 32Z"/><path d="m142 32 9 2-4 18-5-3ZM349 22h15l-4 6h-12ZM578 166l7 2-3 16-7-4ZM720 25l8 1-2 15-8 3ZM915 183l16-6-3 8-10 5Z"/></g></mask></defs>
+<use href="#tag-letters" fill="#3158ff" stroke="#101010" stroke-width="17" transform="translate(12 19)"/><use href="#tag-letters" fill="#101010" stroke="#101010" stroke-width="20"/><use href="#tag-letters" fill="#ffe141" stroke="#ffe141" stroke-width="2" mask="url(#wear)"/>
+<g fill="#ffe141"><path d="m42 194 12 0-8 44-4 13-3-10zM419 190h8l-4 42-5 12-2-13zM898 200h7l-2 32-5 10-2-11z"/><circle cx="43" cy="258" r="4"/><circle cx="419" cy="251" r="3"/></g><path d="M10 231 976 216" stroke="#ebe7da" stroke-width="5"/><path d="m65 240 854-17" stroke="#ebe7da" stroke-width="2"/></svg></h1>
+<div class="meme-stage" aria-hidden="true"><svg class="burst" viewBox="0 0 300 300"><path d="m151 7 16 72 46-59-13 74 72-29-48 58 75 14-72 28 60 48-77-10 30 72-62-49-15 74-28-71-47 59 9-75-69 30 45-61-72-14 69-27-58-49 74 10-27-69 58 45z"/></svg><img id="meme" src="assets/roll-safe-left.webp" width="460" height="420" alt="" fetchpriority="high" decoding="async"><span class="meme-spark spark-one">✦</span><span class="meme-spark spark-two">✦</span></div></header>
+<div class="hazard-tape" aria-hidden="true"></div><section class="board" aria-label="语音按钮"><div id="grid" class="voice-grid"></div><noscript><p>请启用 JavaScript 以播放语音。</p></noscript></section></main>
+<aside class="player" aria-label="语音播放器"><div class="player-inner">
+<button id="toggle" class="transport" aria-label="播放当前语音" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg></button><div class="now-playing"><span id="status" class="player-status" role="status">正在准备语音</span><strong id="now-title">选一句，开播</strong></div>
+<div class="wave-area" aria-hidden="true"><div id="waveform" class="waveform"></div><span id="time" class="time">0.0 / 0.0 秒</span></div>
+<button id="stop" class="utility" aria-label="停止播放" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg><span>停止</span></button><button id="random" class="utility random-button" aria-label="随机播放一句"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 15 2 1 15L4 21 3 7z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/></svg><span>随机</span></button>
+<label class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4-5 4H2v8h4l5 4zM15 8a6 6 0 0 1 0 8M18 4a11 11 0 0 1 0 16"/></svg><input id="volume" type="range" min="0" max="100" value="80" aria-label="音量"><output id="volume-value">80%</output></label></div>
+<div id="progress" class="progress-track" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div></aside></body></html>
